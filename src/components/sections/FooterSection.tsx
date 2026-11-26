@@ -9,59 +9,74 @@ export const FooterSection = memo(function FooterSection() {
 
   const scrollToTop = useCallback(() => {
     if (lenis) {
-      lenis.scrollTo(0, { duration: 1.2 });
+      lenis.scrollTo(0, { duration: 1.0 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [lenis]);
 
   return (
-    <footer className="w-full bg-[#08080a] border-t border-white/10 py-10 px-4 font-mono text-xs text-zinc-400">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="space-y-1 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2">
-            <span className="w-2 h-2 bg-white" />
-            <span className="text-white font-bold uppercase tracking-wider">
-              {resumeData.personalInfo.name}
-            </span>
-          </div>
-          <p className="text-[11px] text-zinc-400 font-sans">
-            Computer Science • Saint Louis University &apos;27 • Baguio City, Philippines
-          </p>
+    <footer className="w-full border-t border-[#2C3B37] bg-[#151E1C] text-[#96A59F]">
+      <div className="w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+          <span className="w-7 h-7 rounded-full bg-[#B83B28] text-white inline-flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+              <g fill="currentColor">
+                <rect x="24" y="34" width="72" height="8.5" />
+                <rect x="31" y="41" width="11.5" height="38" />
+                <rect x="54.25" y="41" width="11.5" height="38" />
+                <rect x="77.5" y="41" width="11.5" height="38" />
+                <rect x="24" y="77.5" width="72" height="8.5" />
+              </g>
+            </svg>
+          </span>
+          <span className="font-semibold text-[#F2F5F2]">{resumeData.personalInfo.name}</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            {resumeData.education.university} &apos;{resumeData.education.classOf.slice(-2)}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{resumeData.personalInfo.location}</span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 text-zinc-400 text-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono">
           <a
             href={resumeData.personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
+            className="min-h-[44px] px-2 inline-flex items-center hover:text-[#F2F5F2] transition-colors"
           >
             GitHub
           </a>
-          <span>/</span>
           <a
             href={resumeData.personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
+            className="min-h-[44px] px-2 inline-flex items-center hover:text-[#F2F5F2] transition-colors"
           >
             LinkedIn
           </a>
-          <span>/</span>
           <a
             href={`mailto:${resumeData.personalInfo.email}`}
-            className="hover:text-white transition-colors"
+            className="min-h-[44px] px-2 inline-flex items-center hover:text-[#F2F5F2] transition-colors"
           >
             Email
           </a>
-          <span>/</span>
+          <a
+            href="/api/resume"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] px-2 inline-flex items-center hover:text-[#F2F5F2] transition-colors"
+          >
+            Resume
+          </a>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="text-zinc-200 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+            className="min-h-[44px] px-2.5 inline-flex items-center gap-1 text-[#F2F5F2] hover:text-[#F07A67] transition-colors cursor-pointer"
           >
             <span>Top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
+            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -1,15 +1,15 @@
 {
   "buildCommand": "npm run build",
-  "devCommand": "npm run dev", 
+  "devCommand": "npm run dev",
   "installCommand": "npm ci --legacy-peer-deps",
   "framework": "nextjs",
   "env": {
-    "NEXT_PUBLIC_GITHUB_USERNAME": "2241812",
+    "NEXT_PUBLIC_GITHUB_USERNAME": "narcisoJavier",
     "NODE_ENV": "production"
   },
   "headers": [
     {
-      "source": "/api/:path*",
+      "source": "/api/github-stats",
       "headers": [
         {
           "key": "Cache-Control",
@@ -30,8 +30,8 @@
   "redirects": [
     {
       "source": "/resume",
-      "destination": "/#resume",
-      "permanent": true
+      "destination": "/api/resume",
+      "permanent": false
     }
   ]
 }

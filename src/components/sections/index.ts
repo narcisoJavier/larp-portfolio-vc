@@ -1,7 +1,7 @@
-export { default as HeroSection } from './HeroSection';
-export { default as AboutSection } from './AboutSection';
-export { default as SkillsSection } from './SkillsSection';
-export { default as ProjectsSection } from './ProjectsSection';
-export { default as ContactSection } from './ContactSection';
-export { default as FooterSection } from './FooterSection';
-export * from './shared';
+export { HeroSection } from './HeroSection';
+export { AboutSection } from './AboutSection';
+export { ProjectsSection } from './ProjectsSection';
+export { SkillsSection } from './SkillsSection';
+export { TimelineSection } from './TimelineSection';
+export { ContactSection } from './ContactSection';
+export { FooterSection } from './FooterSection';

@@ -14,19 +14,23 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#08080a] text-white flex flex-col items-center justify-center p-6 text-center font-mono">
-      <div className="border border-red-500/30 bg-red-950/20 p-8 max-w-md w-full space-y-4 shadow-2xl">
-        <span className="text-xs uppercase tracking-widest text-red-400 font-bold">
-          SYSTEM EXCEPTION // RUNTIME ERROR
-        </span>
-        <p className="text-xs text-zinc-400">
-          {error.message || 'An unexpected rendering error occurred in the studio layout.'}
+    <div className="min-h-screen bg-[#E6EAE6] text-[#151E1C] flex flex-col items-center justify-center p-6 text-center">
+      <div className="ceramic-glazed p-8 max-w-md w-full space-y-4 rounded-[2px]">
+        <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#B83B28] font-semibold">
+          Something went wrong
+        </p>
+        <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#151E1C]">
+          Unable to load this view
+        </h1>
+        <p className="text-sm text-[#36423E] leading-relaxed">
+          {error.message || 'An unexpected error occurred while rendering this page.'}
         </p>
         <button
+          type="button"
           onClick={reset}
-          className="w-full py-2.5 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-colors cursor-pointer"
+          className="editorial-btn-primary w-full min-h-[44px] text-xs font-semibold uppercase tracking-wider rounded-[2px] cursor-pointer"
         >
-          Re-initialize Session
+          Try Again
         </button>
       </div>
     </div>

@@ -72,3 +72,13 @@ output/*
 
 .vercel
 .env*.local
+
+# local audits & video scratch folders
+anti-slop/
+videos/
+webmcp-video/
+public/bot-bytez.html
+public/bot-bytez/
+.github/agents/
+.github/skills/
+

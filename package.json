@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "generate-resume": "node scripts/generate-resume.js",
+    "sync-github": "node scripts/sync-github-projects.mjs",
     "lint": "eslint"
   },
   "dependencies": {

@@ -3,19 +3,21 @@ import React, { memo } from 'react';
 import {
   HeroSection,
   AboutSection,
-  SkillsSection,
   ProjectsSection,
+  SkillsSection,
+  TimelineSection,
   ContactSection,
   FooterSection,
 } from '@/components/sections';
 
 export const Sections = memo(function Sections() {
   return (
-    <div className="relative z-10 flex flex-col w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
+    <div className="relative w-full flex flex-col">
       <HeroSection />
-      <AboutSection />
-      <SkillsSection />
       <ProjectsSection />
+      <SkillsSection />
+      <AboutSection />
+      <TimelineSection />
       <ContactSection />
       <FooterSection />
     </div>

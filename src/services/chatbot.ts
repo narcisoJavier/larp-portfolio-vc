@@ -48,7 +48,7 @@ export const CHATBOT_RULES = [
     patterns: ['who are you', 'your name', 'tell me about yourself', 'introduce yourself', 'who is this', 'what is your name'],
     responses: [
       `I'm ${CHATBOT_TRAINING_DATA.personality.name}, a ${CHATBOT_TRAINING_DATA.personality.title}. I'm based in ${CHATBOT_TRAINING_DATA.personality.location} and passionate about AI development, web technologies, and solving real-world problems through code.`,
-      `I'm ${CHATBOT_TRAINING_DATA.personality.name}. I'm a student at ${CHATBOT_TRAINING_DATA.education.university.split('|')[0].trim()} studying ${CHATBOT_TRAINING_DATA.education.degree}, with career interests in AI development, game dev, and systems engineering. Expected graduation: ${CHATBOT_TRAINING_DATA.education.classOf}.`,
+      `I'm ${CHATBOT_TRAINING_DATA.personality.name}. I'm a student at ${CHATBOT_TRAINING_DATA.education.university.split('|')[0].trim()} studying ${CHATBOT_TRAINING_DATA.education.degree}, with career interests in software engineering, systems programming, and full-stack development. Expected graduation: ${CHATBOT_TRAINING_DATA.education.classOf}.`,
     ],
   },
 
@@ -105,9 +105,9 @@ export const CHATBOT_RULES = [
     ],
   },
   {
-    patterns: ['game development', 'unity', '3d', 'ar', 'augmented reality', 'game', 'graphics'],
+    patterns: ['systems', 'backend', 'microservices', 'networking', 'ssh'],
     responses: [
-      `I've explored game development concepts through personal projects, including work with ${CHATBOT_TRAINING_DATA.skillDescriptions['Unity 3D']}.`,
+      `I focus on practical systems software, including containerized Go routing services, Docker Compose setups, and Tether, a Flutter SSH and Tailscale mobile client.`,
     ],
   },
   {

@@ -1,176 +1,114 @@
 "use client";
 import React, { memo } from 'react';
 import { motion } from 'framer-motion';
-import { resumeData, credentials } from '@/data/resumeData';
+import { resumeData } from '@/data/resumeData';
 import { containerVariants, cardVariants, headingVariants } from './shared';
-import {
-  Award,
-  Cpu,
-  Layers,
-  Gamepad2,
-} from 'lucide-react';
 
 export const AboutSection = memo(function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-20 w-full py-12 border-b border-white/10">
+    <section
+      id="about"
+      className="scroll-mt-20 w-full border-b border-[#B8C2BC] bg-[#E6EAE6]"
+    >
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.05 }}
-        className="w-full space-y-8"
+        viewport={{ once: true, amount: 0.12 }}
+        className="w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24"
       >
-        {/* Studio Section Header */}
-        <motion.div
-          variants={headingVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-4 gap-4"
-        >
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest">
-              <span>01 // PROFILE</span>
-              <span className="text-zinc-600">/</span>
-              <span>BACKGROUND &amp; FOCUS</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column (5 cols): Wet-Basalt Academic Specification Monolith */}
+          <motion.div
+            variants={headingVariants}
+            className="lg:col-span-5 bg-[#151E1C] text-[#F2F5F2] border border-[#2C3B37] p-6 sm:p-8 rounded-[2px] space-y-6"
+          >
+            <div className="space-y-3">
+              <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#F07A67] font-semibold">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#F07A67]" />
+                <span>Baguio City · BSCS &apos;{resumeData.education.classOf.slice(-2)}</span>
+              </p>
+              <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-[0.95] text-[#F2F5F2]">
+                Software built for real machines.
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white uppercase font-display tracking-tight">
-              About &amp; Focus
-            </h2>
-          </div>
 
-          <span className="text-xs font-mono text-zinc-400">
-            [SAINT LOUIS UNIVERSITY // CS &apos;27]
-          </span>
-        </motion.div>
-
-        {/* 2-Column Studio Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Left Column: Narrative Bio (7 cols) */}
-          <motion.div variants={cardVariants} className="lg:col-span-7 space-y-5">
-            <div className="kokonut-card-glow p-6 sm:p-8 space-y-5">
-              <div className="studio-corner-tl" />
-              <div className="studio-corner-br" />
-              <div className="kokonut-spotlight-layer" />
-
-              <div className="relative z-10 flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-white/10 pb-3">
-                <span className="text-white font-bold uppercase tracking-wider">
-                  ENGINEERING STATEMENT
-                </span>
-                <span>SWE &amp; GAME DEV</span>
+            <dl className="border-t border-[#2C3B37] divide-y divide-[#2C3B37] text-sm">
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#96A59F]">
+                  University
+                </dt>
+                <dd className="font-semibold text-[#F2F5F2] text-right">
+                  {resumeData.education.university}
+                </dd>
               </div>
-
-              <div className="relative z-10 space-y-4 text-zinc-300 font-sans text-sm sm:text-base leading-relaxed">
-                <p>
-                  I am a Computer Science student at{' '}
-                  <strong className="text-white font-semibold">
-                    {resumeData.education.university}
-                  </strong>{' '}
-                  in Baguio City, focusing on software engineering, backend systems, and interactive
-                  game mechanics.
-                </p>
-                <p className="text-zinc-400 text-sm">
-                  I enjoy building practical tools that solve real problems — whether that means
-                  connecting to remote servers on mobile via SSH, designing algorithm-backed
-                  microservices in Go and Docker, automating repetitive desktop workflows with Python,
-                  or programming responsive character mechanics in Unity 3D.
-                </p>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#96A59F]">
+                  Degree
+                </dt>
+                <dd className="font-medium text-[#DCE3DF] text-right">
+                  {resumeData.education.degree}
+                </dd>
               </div>
-
-              {/* Specialization Pillars */}
-              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <div className="p-3.5 bg-[#121217] border border-white/10 space-y-1">
-                  <div className="flex items-center gap-2 text-white text-xs font-mono font-bold">
-                    <Cpu className="w-3.5 h-3.5" />
-                    <span>Systems</span>
-                  </div>
-                  <p className="text-[11px] text-zinc-400 font-sans leading-normal">
-                    Go microservices, Docker Compose, and remote Linux containers.
-                  </p>
-                </div>
-
-                <div className="p-3.5 bg-[#121217] border border-white/10 space-y-1">
-                  <div className="flex items-center gap-2 text-white text-xs font-mono font-bold">
-                    <Gamepad2 className="w-3.5 h-3.5" />
-                    <span>Game Dev</span>
-                  </div>
-                  <p className="text-[11px] text-zinc-400 font-sans leading-normal">
-                    Unity 3D gameplay physics, C#, state logic, and player mechanics.
-                  </p>
-                </div>
-
-                <div className="p-3.5 bg-[#121217] border border-white/10 space-y-1">
-                  <div className="flex items-center gap-2 text-white text-xs font-mono font-bold">
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>Tooling</span>
-                  </div>
-                  <p className="text-[11px] text-zinc-400 font-sans leading-normal">
-                    Python desktop automation, PyQt6, and GIS data visualization.
-                  </p>
-                </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#96A59F]">
+                  Expected
+                </dt>
+                <dd className="font-mono text-xs text-[#F2F5F2] text-right">
+                  {resumeData.education.expectedGraduation}
+                </dd>
               </div>
-            </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#96A59F]">GPA</dt>
+                <dd className="font-mono text-sm font-semibold text-[#F07A67] text-right">
+                  {resumeData.education.gpa}
+                </dd>
+              </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#96A59F]">
+                  Location
+                </dt>
+                <dd className="font-medium text-[#DCE3DF] text-right">
+                  {resumeData.personalInfo.location}
+                </dd>
+              </div>
+            </dl>
           </motion.div>
 
-          {/* Right Column: Academic Specs & Credentials (5 cols) */}
-          <motion.div variants={cardVariants} className="lg:col-span-5 space-y-4">
-            {/* Academic Specification Card */}
-            <div className="kokonut-card-glow p-6 space-y-4">
-              <div className="studio-corner-tl" />
-              <div className="studio-corner-br" />
-              <div className="kokonut-spotlight-layer" />
-
-              <div className="relative z-10 flex items-center justify-between text-xs font-mono border-b border-white/10 pb-3">
-                <span className="text-white font-bold uppercase tracking-wider">
-                  ACADEMIC BACKGROUND
-                </span>
-                <span className="text-zinc-500">DECLARED</span>
-              </div>
-
-              <div className="relative z-10 space-y-2.5 text-xs font-mono">
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span className="text-zinc-400">University</span>
-                  <span className="text-white font-semibold">{resumeData.education.university}</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span className="text-zinc-400">Degree</span>
-                  <span className="text-white font-semibold">{resumeData.education.degree}</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span className="text-zinc-400">Track</span>
-                  <span className="text-white font-semibold">Systems &amp; Game Development</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span className="text-zinc-400">Cohort</span>
-                  <span className="text-zinc-300">Class of {resumeData.education.classOf}</span>
-                </div>
-                <div className="flex justify-between py-1">
-                  <span className="text-zinc-400">Location Base</span>
-                  <span className="text-zinc-300">{resumeData.personalInfo.location}</span>
-                </div>
-              </div>
+          {/* Right Column (7 cols): Kiln-Fired Glossy Porcelain Monograph */}
+          <motion.div
+            variants={cardVariants}
+            className="lg:col-span-7 ceramic-glazed p-6 sm:p-9 lg:p-10 rounded-[2px] space-y-8"
+          >
+            <div className="space-y-5 text-base sm:text-[17px] text-[#2B3632] leading-[1.74] max-w-2xl">
+              <p>
+                I study Computer Science at{' '}
+                <strong className="font-semibold text-[#151E1C]">
+                  {resumeData.education.university}
+                </strong>{' '}
+                and build software aimed at software engineering, backend systems, and full-stack
+                roles. My projects start from direct hardware or data friction: Tether connects
+                Android to Linux boxes over SSH, SFTP, and embedded Tailscale using keys stored in
+                Android Keystore, while geoCradle renders 13 Cordillera watersheds and municipal
+                boundaries in Leaflet from PMTiles and GeoJSON.
+              </p>
+              <p className="text-[#36423E]">
+                Lower in the stack, Campus Navigator CS312 pairs Go, Node.js, PHP, and MySQL in
+                Docker Compose with a read/write mutex guarding shared graph state during concurrent
+                Dijkstra routing queries. On Windows desktops, MultiTask ContextSwitch hooks Win32
+                APIs and PyQt6 to detect browser AI output and return window focus automatically.
+              </p>
             </div>
 
-            {/* Listed Credentials */}
-            <div className="space-y-2.5">
-              {credentials.map((cred) => (
-                <div
-                  key={cred.title}
-                  className="kokonut-card-glow p-3.5 flex items-center gap-3.5 group"
-                >
-                  <div className="studio-corner-tl" />
-                  <div className="studio-corner-br" />
-                  <div className="kokonut-spotlight-layer" />
-                  <div className="relative z-10 p-2 bg-white/5 border border-white/10 text-white">
-                    <Award className="w-4 h-4" />
-                  </div>
-                  <div className="relative z-10 min-w-0">
-                    <div className="font-bold text-white text-xs font-mono uppercase tracking-wide">
-                      {cred.title}
-                    </div>
-                    <div className="text-[11px] text-zinc-400 font-sans mt-0.5">
-                      {cred.description}
-                    </div>
-                  </div>
-                </div>
-              ))}
+            <div className="border-t border-[#B8C2BC] pt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[#4F5C57]">
+              <span className="inline-flex items-center gap-2 uppercase tracking-wider text-[#151E1C] font-semibold">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#1C5949]" />
+                <span>Credentials</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>Smart City Challenge, Certified Participant (2024)</span>
+              <span aria-hidden="true">·</span>
+              <span>AI Development Track, Specialization Certificate</span>
             </div>
           </motion.div>
         </div>

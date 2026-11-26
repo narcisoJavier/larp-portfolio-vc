@@ -2,20 +2,22 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#08080a] text-white flex flex-col items-center justify-center p-6 text-center font-mono">
-      <div className="border border-white/15 bg-[#0f0f15] p-8 max-w-md w-full space-y-4 shadow-2xl">
-        <span className="text-xs uppercase tracking-widest text-zinc-400 font-bold">
-          404 // ROUTE NOT FOUND
-        </span>
-        <h1 className="text-xl font-bold font-display text-white">Target Resource Unreachable</h1>
-        <p className="text-xs text-zinc-400">
-          The requested path does not exist in the studio portfolio directory.
+    <div className="min-h-screen bg-[#E6EAE6] text-[#151E1C] flex flex-col items-center justify-center p-6 text-center">
+      <div className="ceramic-glazed p-8 max-w-md w-full space-y-4 rounded-[2px]">
+        <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#B83B28] font-semibold">
+          404
+        </p>
+        <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#151E1C]">
+          Page not found
+        </h1>
+        <p className="text-sm text-[#36423E] leading-relaxed">
+          That route does not exist on this portfolio.
         </p>
         <Link
           href="/"
-          className="block w-full py-2.5 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-colors"
+          className="editorial-btn-primary w-full min-h-[44px] inline-flex items-center justify-center text-xs font-semibold uppercase tracking-wider rounded-[2px]"
         >
-          Return to Studio Home
+          Return Home
         </Link>
       </div>
     </div>
