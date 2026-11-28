@@ -163,15 +163,11 @@ export const ContactSection = memo(function ContactSection() {
         viewport={{ once: true, amount: 0.08 }}
         className="w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-16 sm:pb-24 space-y-12"
       >
-        {/* Poster-Scale Direct Email Centerpiece on Wet Basalt */}
+        {/* Poster-Scale Direct Email Centerpiece */}
         <motion.div
           variants={headingVariants}
-          className="border-b-2 border-[#2C3B37] pb-8 space-y-4"
+          className="border-b-2 border-[#2C3B37] pb-8"
         >
-          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#F07A67] font-semibold">
-            Direct Email
-          </p>
-
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <a
               href={`mailto:${resumeData.personalInfo.email}`}
@@ -202,9 +198,9 @@ export const ContactSection = memo(function ContactSection() {
             className="lg:col-span-5 bg-[#1D2926] border border-[#2C3B37] text-[#F2F5F2] p-6 sm:p-8 rounded-[2px] space-y-7"
           >
             <div className="space-y-2.5">
-              <span className="inline-block px-2.5 py-1 bg-[#B83B28] text-white text-[11px] font-mono font-semibold uppercase tracking-wider rounded-[2px]">
+              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#F07A67] font-semibold">
                 Availability
-              </span>
+              </p>
               <p className="text-lg sm:text-xl font-bold text-[#F2F5F2] leading-snug">
                 Open to SWE, backend, and full-stack internships or roles.
               </p>
@@ -272,9 +268,8 @@ export const ContactSection = memo(function ContactSection() {
             className="lg:col-span-7 ceramic-glazed text-[#151E1C] p-6 sm:p-8 lg:p-10 rounded-[2px]"
           >
             <div className="pb-5 mb-6 border-b border-[#D5DBD5] flex items-baseline justify-between gap-4">
-              <h2 className="inline-flex items-center gap-2.5 font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#151E1C]">
-                <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#B83B28]" />
-                <span>Send a message</span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#151E1C]">
+                Send a message
               </h2>
               <span className="text-xs font-mono text-[#4F5C57]">All fields required</span>
             </div>

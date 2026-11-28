@@ -1,6 +1,6 @@
 "use client";
 import React, { memo, useMemo, useRef, useState, useEffect, useSyncExternalStore } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { useInView } from '@/hooks/useInView';
@@ -9,9 +9,11 @@ import { useStableReducedMotion } from '@/hooks/useStableReducedMotion';
 interface ProjectShowcase3DProps {
   iconSrc: string;
   title: string;
-  variant?: 'lead' | 'card' | 'compact';
+  variant?: 'stage' | 'lead' | 'card' | 'compact';
   shellColor?: string;
   restPose?: [number, number, number];
+  lightBackdrop?: boolean;
+  preloadIconSrcs?: string[];
 }
 
 let cachedWebGL: boolean | null = null;
@@ -41,6 +43,8 @@ function detectWebGL(): boolean {
 const subscribeNoop = () => () => {};
 const getServerSnapshot = () => false;
 
+const TEXTURE_CACHE = new Map<string, THREE.Texture>();
+
 /** Procedural subtle kiln-glaze wave bump map for glazed ceramic bevel highlights. */
 function createCeramicGlazeBumpTexture(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
@@ -51,7 +55,9 @@ function createCeramicGlazeBumpTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   for (let y = 0; y < canvas.height; y++) {
-    const wave = Math.sin((y / canvas.height) * Math.PI * 14) * 14 + Math.cos((y / canvas.height) * Math.PI * 6) * 8;
+    const wave =
+      Math.sin((y / canvas.height) * Math.PI * 14) * 14 +
+      Math.cos((y / canvas.height) * Math.PI * 6) * 8;
     const band = Math.max(0, Math.min(255, Math.round(128 + wave)));
     ctx.fillStyle = `rgb(${band}, ${band}, ${band})`;
     ctx.fillRect(0, y, canvas.width, 1);
@@ -113,9 +119,17 @@ function GlossyPrintedIconTile({
   onTextureReady,
 }: GlossyIconTileProps) {
   const groupRef = useRef<THREE.Group>(null);
+  const shellMatRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const elapsedRef = useRef(0);
+  const prevIconSrcRef = useRef(iconSrc);
+  const spinImpulseRef = useRef(0);
   const onReadyRef = useRef(onTextureReady);
-  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+  const [asyncTexture, setAsyncTexture] = useState<{
+    src: string;
+    tex: THREE.Texture;
+  } | null>(null);
+
+  const targetColor = useMemo(() => new THREE.Color(shellColor), [shellColor]);
 
   useEffect(() => {
     onReadyRef.current = onTextureReady;
@@ -141,6 +155,10 @@ function GlossyPrintedIconTile({
   const layerBumpTexture = useMemo(() => createCeramicGlazeBumpTexture(), []);
 
   useEffect(() => {
+    if (TEXTURE_CACHE.has(iconSrc)) {
+      return;
+    }
+
     let active = true;
     const loader = new THREE.TextureLoader();
 
@@ -158,12 +176,13 @@ function GlossyPrintedIconTile({
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.needsUpdate = true;
-        setTexture(tex);
+        TEXTURE_CACHE.set(iconSrc, tex);
+        setAsyncTexture({ src: iconSrc, tex });
         onReadyRef.current?.(iconSrc);
       },
       undefined,
       () => {
-        if (active) setTexture(null);
+        if (active) setAsyncTexture(null);
       },
     );
 
@@ -172,11 +191,26 @@ function GlossyPrintedIconTile({
     };
   }, [iconSrc]);
 
+  const cachedTexture = TEXTURE_CACHE.get(iconSrc) ?? null;
+  const texture = cachedTexture ?? (asyncTexture?.src === iconSrc ? asyncTexture.tex : null);
+
   useFrame((_, delta) => {
     if (!groupRef.current) return;
     const [rx, ry, rz] = restPose;
 
+    if (prevIconSrcRef.current !== iconSrc) {
+      prevIconSrcRef.current = iconSrc;
+      if (!reduceMotion) {
+        spinImpulseRef.current = Math.PI * 1.15;
+      }
+    }
+
+    if (shellMatRef.current) {
+      shellMatRef.current.color.lerp(targetColor, reduceMotion ? 1 : 0.14);
+    }
+
     if (reduceMotion) {
+      spinImpulseRef.current = 0;
       groupRef.current.rotation.set(rx, ry, rz);
       groupRef.current.position.y = 0.06;
       return;
@@ -187,17 +221,19 @@ function GlossyPrintedIconTile({
     const phase = ry * 10;
     const p = pointerRef.current;
 
+    spinImpulseRef.current = THREE.MathUtils.lerp(spinImpulseRef.current, 0, 0.11);
+
     const restRotX = rx + Math.cos(t * 0.52 + phase) * 0.04;
     const restRotY = ry + Math.sin(t * 0.65 + phase) * 0.085;
     const restRotZ = rz + Math.sin(t * 0.42 + phase) * 0.015;
 
     const targetRotX = p.active ? -p.y * 0.3 : restRotX;
-    const targetRotY = p.active ? p.x * 0.42 : restRotY;
+    const targetRotY = (p.active ? p.x * 0.42 : restRotY) + spinImpulseRef.current;
     const targetRotZ = p.active ? rz * 0.4 : restRotZ;
     const targetY = p.active ? 0.12 : 0.06 + Math.sin(t * 1.05 + phase) * 0.04;
 
     groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.09);
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.09);
+    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.11);
     groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetRotZ, 0.09);
     groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, 0.085);
   });
@@ -209,6 +245,7 @@ function GlossyPrintedIconTile({
       {/* Kiln-Fired Glazed Ceramic Body with Subtle Glaze Wave Bump */}
       <RoundedBox args={[tileSize, tileSize, depth]} radius={outerRadius} smoothness={10}>
         <meshPhysicalMaterial
+          ref={shellMatRef}
           color={shellColor}
           roughness={0.09}
           metalness={0.02}
@@ -239,7 +276,7 @@ function GlossyPrintedIconTile({
       {/* Crisp Project Logo / App Icon Printed Inside the Recessed Bezel */}
       <mesh geometry={faceGeom} position={[0, 0, frontZ + 0.005]}>
         {texture ? (
-          <meshBasicMaterial key="mapped-logo" map={texture} toneMapped={false} />
+          <meshBasicMaterial key={iconSrc} map={texture} toneMapped={false} />
         ) : (
           <meshStandardMaterial key="loading-logo" color={shellColor} roughness={0.25} />
         )}
@@ -264,18 +301,94 @@ function GlossyPrintedIconTile({
   );
 }
 
+function StageViewportSync({
+  containerRef,
+}: {
+  containerRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const setSize = useThree((s) => s.setSize);
+  const invalidate = useThree((s) => s.invalidate);
+  const lastSizeRef = useRef({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    const sync = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const last = lastSizeRef.current;
+      if (Math.abs(rect.width - last.w) < 1 && Math.abs(rect.height - last.h) < 1) {
+        return;
+      }
+      lastSizeRef.current = { w: rect.width, h: rect.height };
+      setSize(rect.width, rect.height, rect.top, rect.left);
+      invalidate();
+    };
+
+    const scheduleSync = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(sync);
+    };
+
+    sync();
+    const ro = new ResizeObserver(scheduleSync);
+    ro.observe(el);
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('resize', scheduleSync);
+    };
+  }, [containerRef, setSize, invalidate]);
+
+  return null;
+}
+
 export const ProjectShowcase3D = memo(function ProjectShowcase3D({
   iconSrc,
   title,
   variant = 'card',
   shellColor = '#141414',
   restPose = [0.1, -0.22, 0],
+  lightBackdrop = false,
+  preloadIconSrcs,
 }: ProjectShowcase3DProps) {
   const hasWebGL = useSyncExternalStore(subscribeNoop, detectWebGL, getServerSnapshot);
-  const { ref: containerRef, isInView } = useInView({ rootMargin: '420px' });
+  const { ref: containerRef, isInView, hasEntered } = useInView({ rootMargin: '420px' });
   const reduceMotion = useStableReducedMotion();
   const pointerRef = useRef({ x: 0, y: 0, active: false });
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!hasWebGL || !hasEntered || !preloadIconSrcs?.length) return;
+    let active = true;
+    const loader = new THREE.TextureLoader();
+
+    for (const src of preloadIconSrcs) {
+      if (!src || TEXTURE_CACHE.has(src)) continue;
+      loader.load(src, (tex) => {
+        if (!active || TEXTURE_CACHE.has(src)) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.needsUpdate = true;
+        TEXTURE_CACHE.set(src, tex);
+      });
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [hasWebGL, hasEntered, preloadIconSrcs]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'touch') return;
@@ -290,14 +403,23 @@ export const ProjectShowcase3D = memo(function ProjectShowcase3D({
   };
 
   const stageClass =
-    variant === 'lead'
-      ? 'h-[260px] sm:h-[330px] md:h-full md:min-h-[340px]'
-      : variant === 'card'
-        ? 'h-[196px] sm:h-[212px] w-full'
-        : 'w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] shrink-0';
+    variant === 'stage'
+      ? 'h-[320px] sm:h-[380px] lg:h-full lg:min-h-[460px] w-full'
+      : variant === 'lead'
+        ? 'h-[260px] sm:h-[330px] md:h-full md:min-h-[340px]'
+        : variant === 'card'
+          ? 'h-[196px] sm:h-[212px] w-full'
+          : 'w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] shrink-0';
 
-  const cameraZ = variant === 'lead' ? 4.35 : variant === 'card' ? 4.45 : 4.15;
-  const showCanvas = hasWebGL && isInView && loadedSrc === iconSrc;
+  const bgClass =
+    variant === 'stage'
+      ? 'bg-transparent'
+      : 'bg-gradient-to-br from-[#DFE5DF] via-[#D2DAD3] to-[#C4CEC6]';
+
+  const cameraZ =
+    variant === 'stage' ? 5.35 : variant === 'lead' ? 4.35 : variant === 'card' ? 4.45 : 4.15;
+
+  const showCanvas = hasWebGL && hasEntered && (loadedSrc === iconSrc || TEXTURE_CACHE.has(iconSrc));
 
   return (
     <div
@@ -306,7 +428,7 @@ export const ProjectShowcase3D = memo(function ProjectShowcase3D({
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
       aria-label={`Interactive glazed ceramic 3D icon tile for ${title}`}
-      className={`relative ${stageClass} touch-pan-y bg-gradient-to-br from-[#DFE5DF] via-[#D2DAD3] to-[#C4CEC6] overflow-hidden select-none`}
+      className={`relative ${stageClass} touch-pan-y ${bgClass} overflow-hidden select-none`}
     >
       {/* Immediate Glossy Ceramic Squircle Layer (prevents blank grey frame during WebGL warmup) */}
       <div
@@ -318,14 +440,18 @@ export const ProjectShowcase3D = memo(function ProjectShowcase3D({
         <div
           style={{ backgroundColor: shellColor }}
           className={`relative aspect-square ${
-            variant === 'compact' ? 'w-[76px] rounded-[18px]' : 'h-[78%] rounded-[26px]'
+            variant === 'compact'
+              ? 'w-[76px] rounded-[18px]'
+              : variant === 'stage'
+                ? 'h-[54%] rounded-[28px]'
+                : 'h-[78%] rounded-[26px]'
           } overflow-hidden shadow-[0_14px_26px_rgba(21,30,28,0.22)] ring-1 ring-black/10`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={iconSrc}
             alt={`${title} logo`}
-            loading={variant === 'lead' ? 'eager' : 'lazy'}
+            loading={variant === 'lead' || variant === 'stage' ? 'eager' : 'lazy'}
             decoding="async"
             className="w-full h-full object-cover"
           />
@@ -333,24 +459,27 @@ export const ProjectShowcase3D = memo(function ProjectShowcase3D({
         </div>
       </div>
 
-      {hasWebGL && isInView && (
+      {hasWebGL && hasEntered && (
         <div
           className={`absolute inset-0 transition-opacity duration-300 ${
             showCanvas ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
           <Canvas
-            frameloop={reduceMotion ? 'demand' : 'always'}
+            frameloop={reduceMotion || !isInView ? 'demand' : 'always'}
+            resize={{ scroll: false, offsetSize: true, debounce: { scroll: 50, resize: 80 } }}
+            eventSource={containerRef as React.RefObject<HTMLElement>}
             dpr={[1, 1.5]}
             camera={{ position: [0, 0.04, cameraZ], fov: 38 }}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-            className="w-full h-full"
+            className="w-full h-full block"
           >
-            <ambientLight intensity={0.75} />
-            <directionalLight position={[4, 6, 5]} intensity={1.4} color="#FFFBF4" />
-            <directionalLight position={[-4, -2, 4]} intensity={0.5} color="#EAF0F8" />
+            <StageViewportSync containerRef={containerRef} />
+            <ambientLight intensity={0.78} />
+            <directionalLight position={[4, 6, 5]} intensity={1.45} color="#FFFBF4" />
+            <directionalLight position={[-4, -2, 4]} intensity={0.55} color="#EAF0F8" />
 
-            <Environment resolution={128}>
+            <Environment resolution={64}>
               <Lightformer
                 form="rect"
                 intensity={2.8}
@@ -387,12 +516,15 @@ export const ProjectShowcase3D = memo(function ProjectShowcase3D({
             />
 
             <ContactShadows
+              key={lightBackdrop ? 'light' : 'dark'}
               position={[0, -1.42, 0]}
-              opacity={0.34}
+              opacity={lightBackdrop ? 0.22 : variant === 'stage' ? 0.52 : 0.34}
+              frames={1}
+              resolution={256}
               scale={5.2}
               blur={2.1}
               far={2.6}
-              color="#221E1A"
+              color={lightBackdrop ? '#443420' : '#0B1110'}
             />
           </Canvas>
         </div>

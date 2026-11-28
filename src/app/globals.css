@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* 5:35 PM Baguio · Glazed Ceramic Palette */
+  /* Architectural Studio · Basalt & Ceramic Palette */
   --canvas: #E6EAE6;
   --surface: #F5F7F4;
   --surface-soft: #D5DBD5;
@@ -228,8 +228,225 @@ html::-webkit-scrollbar-thumb:hover {
   outline-offset: 3px;
 }
 
+/* Minimalist NAS Drive Bay Housing & Logo-Adaptive Stage Effects */
+.nas-vent-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+@media (min-width: 1024px) {
+  .nas-bay-vertical-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes nas-hydro-expand {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.62;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.nas-hydro-ring {
+  position: absolute;
+  width: 184px;
+  height: 184px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, #5EC2A6 34%, transparent);
+  animation: nas-hydro-expand 4.6s cubic-bezier(0.16, 0.85, 0.3, 1) infinite;
+}
+
+.nas-hydro-ring-delay-1 {
+  animation-delay: 1.5s;
+}
+
+.nas-hydro-ring-delay-2 {
+  animation-delay: 3s;
+}
+
+@keyframes nas-fx-burst {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.nas-fx-ripple::before,
+.nas-fx-ripple::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, #F5F7F4 85%, transparent);
+  animation: nas-fx-burst 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nas-fx-ripple::after {
+  animation-delay: 110ms;
+  border-color: color-mix(in srgb, #5EC2A6 65%, transparent);
+}
+
+@keyframes nas-fx-scan-sweep {
+  0% {
+    transform: translateY(-70px);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(460px);
+    opacity: 0;
+  }
+}
+
+.nas-fx-scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(124, 177, 232, 0.45) 50%,
+    rgba(235, 246, 255, 0.9) 92%,
+    transparent 100%
+  );
+  animation: nas-fx-scan-sweep 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nas-fx-compass-lock {
+  0% {
+    transform: rotate(-68deg) scale(1.25);
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.nas-fx-compass::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 9999px;
+  border: 2px dashed rgba(168, 56, 27, 0.65);
+  animation: nas-fx-compass-lock 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nas-fx-shutter-top {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+}
+
+@keyframes nas-fx-shutter-bottom {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+.nas-fx-shutter::before,
+.nas-fx-shutter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #14171d;
+}
+
+.nas-fx-shutter::before {
+  top: 0;
+  border-bottom: 2px solid #c9242b;
+  animation: nas-fx-shutter-top 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nas-fx-shutter::after {
+  bottom: 0;
+  border-top: 2px solid #c9242b;
+  animation: nas-fx-shutter-bottom 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nas-spec-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nas-spec-enter {
+  animation: nas-spec-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes more-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.more-dash-flow {
+  animation: more-dash-flow 2.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .nas-hydro-ring,
+  .nas-fx-ripple::before,
+  .nas-fx-ripple::after,
+  .nas-fx-scan::before,
+  .nas-fx-compass::before,
+  .nas-fx-shutter::before,
+  .nas-fx-shutter::after,
+  .nas-spec-enter,
+  .more-dash-flow {
+    animation: none !important;
+    opacity: 0.25;
+  }
+
+  .nas-spec-enter {
+    opacity: 1;
+    transform: none;
   }
 }

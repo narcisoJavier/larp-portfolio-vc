@@ -30,23 +30,17 @@ export const TimelineSection = memo(function TimelineSection() {
         viewport={{ once: true, amount: 0.08 }}
         className="w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-12"
       >
-        {/* Top Row: Display Header + Context */}
+        {/* Top Row: Display Header + Period Span */}
         <motion.div
           variants={headingVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#98A49E] pb-6"
+          className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#98A49E] pb-5"
         >
-          <div className="space-y-2.5">
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#B83B28] font-semibold">
-              2023 – 2027
-            </p>
-            <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#151E1C]">
-              Build Log
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-[#36423E] leading-relaxed max-w-md">
-            Saint Louis University coursework, competition credentials, and public engineering builds
-            stepped chronologically.
-          </p>
+          <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#151E1C]">
+            Build Log
+          </h2>
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#4F5C57] font-semibold">
+            2023 – 2027
+          </span>
         </motion.div>
 
         {/* Diagonal Elevation Ascent */}

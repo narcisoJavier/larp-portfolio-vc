@@ -102,20 +102,11 @@ export const SkillsSection = memo(function SkillsSection() {
         {/* Header */}
         <motion.div
           variants={headingVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#98A49E] pb-6"
+          className="border-b border-[#98A49E] pb-5"
         >
-          <div className="space-y-2.5">
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#B83B28] font-semibold">
-              Kiln Ledger
-            </p>
-            <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#151E1C]">
-              Stack in Production
-            </h2>
-          </div>
-          <p className="text-sm text-[#36423E] max-w-md">
-            Select any stoneware tile to fire the wet-basalt inspector and trace it to a public
-            repository.
-          </p>
+          <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#151E1C]">
+            Stack in Production
+          </h2>
         </motion.div>
 
         {/* Unified Interactive Kiln Wall: Desktop Sticky Basalt Proof Console + Ceramic Slabs */}

@@ -37,6 +37,45 @@ export const headingVariants: Variants = {
   },
 };
 
+export const stampTransitionVariants: Variants = {
+  hidden: { opacity: 0, y: 14, scale: 0.985 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.34, ease: EDITORIAL_EASE },
+  },
+  exit: {
+    opacity: 0,
+    y: -10,
+    scale: 0.99,
+    transition: { duration: 0.18, ease: EDITORIAL_EASE },
+  },
+};
+
+export const leadFlapVariants: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.28, ease: EDITORIAL_EASE },
+  },
+  exit: {
+    opacity: 0,
+    y: -10,
+    transition: { duration: 0.16, ease: EDITORIAL_EASE },
+  },
+};
+
+export const sectionRevealVariants: Variants = {
+  hidden: { opacity: 1, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: EDITORIAL_EASE },
+  },
+};
+
 export interface PinnedRepo {
   name: string;
   description: string;

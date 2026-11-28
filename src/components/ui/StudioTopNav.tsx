@@ -3,6 +3,7 @@ import React, { useState, useEffect, memo, useCallback, useRef } from 'react';
 import { useLenis } from 'lenis/react';
 import { resumeData } from '@/data/resumeData';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/StudioIcons';
+import { HalftoneRomanBadge } from '@/components/ui/HalftoneRomanMark';
 import { Menu, X } from 'lucide-react';
 
 interface NavItem {
@@ -18,20 +19,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'timeline', label: 'Path', glaze: '#E5A94C' },
   { id: 'contact', label: 'Reach', glaze: '#F5F7F4' },
 ];
-
-function RomanSealSVG() {
-  return (
-    <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
-      <g fill="currentColor">
-        <rect x="24" y="34" width="72" height="8.5" />
-        <rect x="31" y="41" width="11.5" height="38" />
-        <rect x="54.25" y="41" width="11.5" height="38" />
-        <rect x="77.5" y="41" width="11.5" height="38" />
-        <rect x="24" y="77.5" width="72" height="8.5" />
-      </g>
-    </svg>
-  );
-}
 
 export const StudioTopNav = memo(function StudioTopNav() {
   const [activeSection, setActiveSection] = useState<string>('hero');
@@ -120,7 +107,7 @@ export const StudioTopNav = memo(function StudioTopNav() {
           className="w-11 h-11 rounded-full bg-[#B83B28] text-white p-0.5 flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:bg-[#992E1E] focus-visible:outline-offset-[-2px] transition-colors"
         >
           <span className="w-9 h-9 rounded-full flex items-center justify-center">
-            <RomanSealSVG />
+            <HalftoneRomanBadge />
           </span>
         </a>
 
@@ -199,7 +186,7 @@ export const StudioTopNav = memo(function StudioTopNav() {
             aria-label="Narciso III Javier, return to top"
           >
             <span className="w-9 h-9 rounded-full bg-[#B83B28] text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
-              <RomanSealSVG />
+              <HalftoneRomanBadge />
             </span>
             <span className="flex flex-col leading-tight min-w-0">
               <span className="text-sm font-bold text-[#F2F5F2] tracking-tight truncate">

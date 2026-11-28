@@ -11,8 +11,14 @@ function LenisExposer() {
     if (lenis) {
       (window as unknown as { lenis: typeof lenis }).lenis = lenis;
 
-      // Auto-resize on DOM changes so scroll doesn't glitch at the bottom
-      const ro = new ResizeObserver(() => lenis.resize());
+      // Auto-resize on DOM changes without aborting in-flight programmatic scrollTo animations
+      const ro = new ResizeObserver(() => {
+        if (lenis.isScrolling || Math.abs(lenis.targetScroll - lenis.actualScroll) > 2) {
+          lenis.dimensions.resize();
+        } else {
+          lenis.resize();
+        }
+      });
       ro.observe(document.body);
 
       return () => {

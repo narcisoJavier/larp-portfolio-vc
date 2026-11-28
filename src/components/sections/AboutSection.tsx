@@ -23,15 +23,9 @@ export const AboutSection = memo(function AboutSection() {
             variants={headingVariants}
             className="lg:col-span-5 bg-[#151E1C] text-[#F2F5F2] border border-[#2C3B37] p-6 sm:p-8 rounded-[2px] space-y-6"
           >
-            <div className="space-y-3">
-              <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#F07A67] font-semibold">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#F07A67]" />
-                <span>Baguio City · BSCS &apos;{resumeData.education.classOf.slice(-2)}</span>
-              </p>
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-[0.95] text-[#F2F5F2]">
-                Software built for real machines.
-              </h2>
-            </div>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-[0.95] text-[#F2F5F2]">
+              Software built for real machines.
+            </h2>
 
             <dl className="border-t border-[#2C3B37] divide-y divide-[#2C3B37] text-sm">
               <div className="py-3 flex items-baseline justify-between gap-4">

@@ -3,42 +3,10 @@ import React, { memo, useCallback, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import HeroThreeBackground from '@/components/3d/HeroThreeBackground';
-import { FEATURED_PROJECTS } from '@/data/projectsCatalog';
+import { HalftoneRomanHeroMark } from '@/components/ui/HalftoneRomanMark';
 import { resumeData } from '@/data/resumeData';
 import { useStableReducedMotion } from '@/hooks/useStableReducedMotion';
 import { EDITORIAL_EASE } from './shared';
-import { ArrowUpRight } from 'lucide-react';
-
-/** Halftone-dotted Roman numeral III motif stamped upper-right */
-function HalftoneRomanThree() {
-  return (
-    <svg
-      viewBox="0 0 180 112"
-      className="w-28 sm:w-36 lg:w-44 h-auto select-none"
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern
-          id="hero-halftone-dots"
-          x="0"
-          y="0"
-          width="6"
-          height="6"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="2.5" cy="2.5" r="1.45" fill="#151E1C" fillOpacity="0.56" />
-        </pattern>
-      </defs>
-      <g fill="url(#hero-halftone-dots)">
-        <rect x="8" y="8" width="164" height="14" />
-        <rect x="26" y="22" width="24" height="68" />
-        <rect x="78" y="22" width="24" height="68" />
-        <rect x="130" y="22" width="24" height="68" />
-        <rect x="8" y="90" width="164" height="14" />
-      </g>
-    </svg>
-  );
-}
 
 export const HeroSection = memo(function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,12 +20,6 @@ export const HeroSection = memo(function HeroSection() {
 
   const titleY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 72]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 22]);
-
-  const leadProject = FEATURED_PROJECTS[0];
-  const leadBrief =
-    leadProject?.id === 'geocradle'
-      ? 'Interactive web map of 13 Cordillera watersheds using Leaflet, GeoJSON, and PMTiles.'
-      : leadProject?.description || '';
 
   const scrollToSection = useCallback(
     (id: string) => {
@@ -80,7 +42,7 @@ export const HeroSection = memo(function HeroSection() {
       ref={sectionRef}
       className="relative w-full border-b border-[#B8C2BC] bg-gradient-to-br from-[#EFF2EE] via-[#E5EAE5] to-[#D4DCD6] overflow-x-clip"
     >
-      {/* Strong Diagonal 5:35 PM Wet-Basalt Fault Plane & Celadon Ridge Seam (Desktop) */}
+      {/* Diagonal Basalt Plane & Accent Seam (Desktop) */}
       <div
         aria-hidden="true"
         className="hidden lg:block absolute inset-0 pointer-events-none z-0 bg-[#151E1C]"
@@ -103,11 +65,11 @@ export const HeroSection = memo(function HeroSection() {
         />
       </svg>
 
-      {/* Animated Light-Mode Three.js Cordillera Diagonal Waveform */}
+      {/* Animated Light-Mode Three.js Diagonal Waveform */}
       <HeroThreeBackground />
 
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-10 lg:pt-12 flex flex-col justify-between lg:min-h-svh">
-        {/* Upper Row: Stamped Engineering Context Left + Halftone III Right */}
+      <div className="relative z-10 w-full max-w-[1080px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-14 lg:pt-16 flex flex-col justify-between lg:min-h-svh">
+        {/* Upper Row: Stamped Engineering Context Left + Upright Split-Lintel III Logo Right */}
         <div className="relative z-20 flex items-start justify-between gap-6">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -119,8 +81,8 @@ export const HeroSection = memo(function HeroSection() {
               <span className="text-[#B83B28]">III JAVIER</span> · ASPIRING SWE · BAGUIO CITY, PH
             </p>
             <p className="text-sm sm:text-[15px] font-semibold leading-[1.45] text-[#151E1C]">
-              Android SSH clients, concurrent Go routing services, and Cordillera web GIS built at{' '}
-              {resumeData.education.university}.
+              Computer Science student at {resumeData.education.university} building practical
+              software, from backend services to full-stack web applications.
             </p>
           </motion.div>
 
@@ -130,7 +92,7 @@ export const HeroSection = memo(function HeroSection() {
             transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
             className="hidden sm:flex flex-col items-end"
           >
-            <HalftoneRomanThree />
+            <HalftoneRomanHeroMark onClick={() => scrollToSection('projects')} />
           </motion.div>
         </div>
 
@@ -142,7 +104,7 @@ export const HeroSection = memo(function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.58, ease: EDITORIAL_EASE }}
             aria-label="Narciso III Javier"
-            className="relative sm:absolute sm:inset-x-0 sm:bottom-[30%] lg:bottom-[32%] z-10 mb-[-18px] sm:mb-0 text-center font-display font-extrabold uppercase text-[#C6432F] tracking-[-0.03em] leading-[0.8] whitespace-nowrap select-none pointer-events-none text-[clamp(4.4rem,20.5vw,20rem)]"
+            className="relative sm:absolute sm:inset-x-0 sm:bottom-[30%] lg:bottom-[32%] z-10 mb-[-18px] sm:mb-0 text-center font-display font-extrabold uppercase text-[#C6432F] tracking-[-0.03em] leading-[0.8] whitespace-nowrap select-none pointer-events-none text-[clamp(4.4rem,18vw,17.5rem)]"
           >
             NARCISO
           </motion.h1>
@@ -167,85 +129,30 @@ export const HeroSection = memo(function HeroSection() {
             />
           </motion.div>
 
-          {/* Desktop Bottom Anchors Across the Mist-to-Basalt Diagonal */}
-          <div className="hidden lg:flex items-end justify-between absolute inset-x-0 bottom-7 z-30 pointer-events-none">
-            {/* Bottom-Left (Light Porcelain): Glazed Lead Build Tile */}
-            {leadProject && (
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.14, ease: EDITORIAL_EASE }}
-                className="pointer-events-auto w-[295px] ceramic-glazed p-4 rounded-[2px] space-y-2.5"
-              >
-                <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="inline-flex items-center gap-2 text-[#1C5949] font-semibold uppercase tracking-wider">
-                    <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#1C5949]" />
-                    <span>Lead Build</span>
-                  </span>
-                  {leadProject.pushedLabel && (
-                    <span className="text-[#4F5C57]">{leadProject.pushedLabel}</span>
-                  )}
-                </div>
-                <div>
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#151E1C] leading-none">
-                    {leadProject.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs text-[#36423E] leading-relaxed">{leadBrief}</p>
-                </div>
-                <div className="pt-1 flex items-center justify-between border-t border-[#D5DBD5]">
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('projects')}
-                    className="min-h-[44px] inline-flex items-center text-xs font-semibold text-[#151E1C] hover:text-[#B83B28] transition-colors cursor-pointer"
-                  >
-                    Inspect work
-                  </button>
-                  <a
-                    href={leadProject.liveUrl || leadProject.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center gap-1 text-xs font-mono text-[#36423E] hover:text-[#151E1C] transition-colors"
-                  >
-                    <span>{leadProject.liveUrl ? 'Live Demo' : 'GitHub'}</span>
-                    {leadProject.liveUrl && (
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                  </a>
-                </div>
-              </motion.div>
-            )}
-
-            {/* Bottom-Right (Nested inside the Wet-Basalt Wedge) */}
+          {/* Desktop Bottom-Right Minimal Anchor (Nested cleanly inside the Basalt Wedge) */}
+          <div className="hidden lg:flex items-end justify-end absolute inset-x-0 bottom-7 z-30 pointer-events-none">
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18, ease: EDITORIAL_EASE }}
-              className="pointer-events-auto w-[335px] bg-[#151E1C]/92 backdrop-blur-[2px] text-[#F2F5F2] border border-[#2C3B37] p-5 rounded-[2px] space-y-3.5"
+              transition={{ duration: 0.48, delay: 0.14, ease: EDITORIAL_EASE }}
+              className="pointer-events-auto flex flex-col items-end gap-3 text-right"
             >
-              <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                <span className="px-2 py-0.5 bg-[#B83B28] text-white font-semibold uppercase tracking-wider rounded-[2px]">
-                  Open to Roles
-                </span>
-                <span className="text-[#BCC6C1]">SLU BSCS · {resumeData.education.gpa} GPA</span>
-              </div>
-
-              <p className="text-sm text-[#DCE3DF] leading-snug">
-                Computer Science student shipping backend services, full-stack web apps, and
-                developer tooling.
+              <p className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#DCE3DF]">
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B83B28]" />
+                <span>Open to roles</span>
               </p>
-
-              <div className="flex items-center gap-2.5 pt-0.5">
+              <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="flex-1 min-h-[44px] px-3.5 bg-[#F5F7F4] text-[#151E1C] hover:bg-[#B83B28] hover:text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
+                  className="min-h-[44px] px-4 bg-[#F5F7F4] text-[#151E1C] hover:bg-[#B83B28] hover:text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
                 >
                   View Work
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToSection('contact')}
-                  className="min-h-[44px] px-3.5 border border-[#697B75] text-[#F2F5F2] hover:border-[#F5F7F4] text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
+                  className="min-h-[44px] px-4 border border-[#697B75] text-[#F2F5F2] hover:border-[#F5F7F4] text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
                 >
                   Contact
                 </button>
@@ -255,76 +162,30 @@ export const HeroSection = memo(function HeroSection() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Action Modules Below Poster Baseline */}
-      <div className="relative z-20 lg:hidden w-full max-w-[1380px] mx-auto px-5 sm:px-8 py-6 bg-[#D5DBD5] border-t border-[#B8C2BC] grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-[#151E1C] text-[#F2F5F2] border border-[#2C3B37] p-5 rounded-[2px] space-y-3.5">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-            <span className="px-2 py-0.5 bg-[#B83B28] text-white font-semibold uppercase tracking-wider rounded-[2px]">
-              Open to Roles
-            </span>
-            <span className="text-[#BCC6C1]">SLU BSCS · {resumeData.education.gpa} GPA</span>
-          </div>
-          <p className="text-sm text-[#DCE3DF] leading-snug">
-            Computer Science student shipping backend services, full-stack web apps, and developer
-            tooling.
+      {/* Mobile & Tablet Compact Action Strip */}
+      <div className="relative z-20 lg:hidden w-full bg-[#151E1C] text-[#F2F5F2] border-t border-[#2C3B37] px-5 sm:px-8 py-4">
+        <div className="w-full max-w-[1080px] mx-auto flex flex-wrap items-center justify-between gap-3">
+          <p className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#DCE3DF]">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B83B28]" />
+            <span>Open to roles</span>
           </p>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
             <button
               type="button"
               onClick={() => scrollToSection('projects')}
-              className="flex-1 min-h-[44px] px-4 bg-[#F5F7F4] text-[#151E1C] hover:bg-[#B83B28] hover:text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 whitespace-nowrap shrink-0 bg-[#F5F7F4] text-[#151E1C] hover:bg-[#B83B28] hover:text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
             >
               View Work
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="min-h-[44px] px-4 border border-[#697B75] text-[#F2F5F2] hover:border-[#F5F7F4] text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 whitespace-nowrap shrink-0 border border-[#697B75] text-[#F2F5F2] hover:border-[#F5F7F4] text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
             >
               Contact
             </button>
           </div>
         </div>
-
-        {leadProject && (
-          <div className="ceramic-glazed p-5 rounded-[2px] flex flex-col justify-between space-y-3">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className="inline-flex items-center gap-2 text-[#1C5949] font-semibold uppercase tracking-wider">
-                  <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#1C5949]" />
-                  <span>Lead Build</span>
-                </span>
-                {leadProject.pushedLabel && (
-                  <span className="text-[#4F5C57]">{leadProject.pushedLabel}</span>
-                )}
-              </div>
-              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#151E1C]">
-                {leadProject.title}
-              </h2>
-              <p className="text-xs text-[#36423E] leading-relaxed">{leadBrief}</p>
-            </div>
-            <div className="pt-2 flex items-center justify-between border-t border-[#D5DBD5]">
-              <button
-                type="button"
-                onClick={() => scrollToSection('projects')}
-                className="min-h-[44px] inline-flex items-center text-xs font-semibold text-[#151E1C] hover:text-[#B83B28] cursor-pointer"
-              >
-                Inspect work
-              </button>
-              <a
-                href={leadProject.liveUrl || leadProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-1 text-xs font-mono text-[#36423E] hover:text-[#151E1C]"
-              >
-                <span>{leadProject.liveUrl ? 'Live Demo' : 'GitHub'}</span>
-                {leadProject.liveUrl && (
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                )}
-              </a>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

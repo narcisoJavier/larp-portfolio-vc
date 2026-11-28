@@ -14,6 +14,7 @@ export function useInView({
 }: UseInViewOptions = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const [isInView, setIsInView] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
@@ -23,6 +24,7 @@ export function useInView({
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsInView(true);
+          setHasEntered(true);
           if (once) observer.unobserve(element);
         } else if (!once) {
           setIsInView(false);
@@ -35,5 +37,5 @@ export function useInView({
     return () => observer.disconnect();
   }, [rootMargin, threshold, once]);
 
-  return { ref, isInView };
+  return { ref, isInView, hasEntered };
 }

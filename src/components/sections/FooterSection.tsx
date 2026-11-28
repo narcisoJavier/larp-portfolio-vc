@@ -2,6 +2,7 @@
 import React, { memo, useCallback } from 'react';
 import { useLenis } from 'lenis/react';
 import { resumeData } from '@/data/resumeData';
+import { HalftoneRomanBadge } from '@/components/ui/HalftoneRomanMark';
 import { ArrowUp } from 'lucide-react';
 
 export const FooterSection = memo(function FooterSection() {
@@ -20,15 +21,7 @@ export const FooterSection = memo(function FooterSection() {
       <div className="w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
           <span className="w-7 h-7 rounded-full bg-[#B83B28] text-white inline-flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
-              <g fill="currentColor">
-                <rect x="24" y="34" width="72" height="8.5" />
-                <rect x="31" y="41" width="11.5" height="38" />
-                <rect x="54.25" y="41" width="11.5" height="38" />
-                <rect x="77.5" y="41" width="11.5" height="38" />
-                <rect x="24" y="77.5" width="72" height="8.5" />
-              </g>
-            </svg>
+            <HalftoneRomanBadge />
           </span>
           <span className="font-semibold text-[#F2F5F2]">{resumeData.personalInfo.name}</span>
           <span aria-hidden="true">·</span>
